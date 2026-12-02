@@ -1,10 +1,10 @@
-# SciFEA
+# SymFEA
 Hybrid symbolic-numeric 2D Finite Element Analysis (FEA) environment for 1D structural elements in Python. Features a PySide6/Matplotlib pre-processor, 14 beam/frame/truss formulations (Euler-Bernoulli, Timoshenko, higher-order curvature DOFs), and controlled CAS solving via SymPy &amp; NumPy.
-# SciFEA — Hybrid Symbolic-Numeric 2D FEA Environment
+# SymFEA — Hybrid Symbolic-Numeric 2D FEA Environment
 
-**SciFEA** is a desktop Finite Element Analysis (FEA) environment written in Python for static analysis of planar 1D structural systems (beams, frames, trusses, and springs). 
+**SymFEA** is a desktop Finite Element Analysis (FEA) environment written in Python for static analysis of planar 1D structural systems (beams, frames, trusses, and springs). 
 
-Unlike commercial black-box solvers that operate exclusively on floating-point numbers, SciFEA combines a numerical solver (**NumPy**) with a Computer Algebra System (**SymPy**), allowing users to retain geometric and material parameters as algebraic symbols throughout the stiffness matrix assembly and solution process.
+Unlike commercial black-box solvers that operate exclusively on floating-point numbers, SymFEA combines a numerical solver (**NumPy**) with a Computer Algebra System (**SymPy**), allowing users to retain geometric and material parameters as algebraic symbols throughout the stiffness matrix assembly and solution process.
 
 > **Project Status:** Active development (B.Sc. Engineering Thesis at Warsaw University of Technology, Faculty of Power and Aeronautical Engineering — MEiL). The geometric pre-processor, data validation engine, and visualization canvas are complete; numerical and symbolic solver modules are currently being integrated.
 
@@ -24,13 +24,13 @@ Unlike commercial black-box solvers that operate exclusively on floating-point n
 ![Element load editor - polynomial bezier](src/screenshots/element%20load%20editor%20-%20polynomial%20bezier.png)
 
 ### 1. Controlled Degree of Symbolicity (Hybrid Mode)
-Purely symbolic FEA quickly suffers from expression swell as the number of degrees of freedom grows. SciFEA solves this by introducing selective symbol substitution:
+Purely symbolic FEA quickly suffers from expression swell as the number of degrees of freedom grows. SymFEA solves this by introducing selective symbol substitution:
 * **Pure Numerical Mode:** Fast floating-point execution via NumPy.
 * **Pure Symbolic Mode:** Closed-form analytical stiffness matrices and nodal displacement equations via SymPy.
 * **Hybrid Mode:** Keep only key design variables (e.g., cross-section height or spring stiffness $k$) in symbolic form while evaluating the rest numerically.
 
 ### 2. Finite Element Library (14 Formulations)
-SciFEA supports two structural topologies (`Generalized_Coordinate_Framing` for arbitrary 2D frames/trusses and `Parallel_Beam_Approach` for orthogonal beam-rod systems) with 7 two-node element formulations each:
+SymFEA supports two structural topologies (`Generalized_Coordinate_Framing` for arbitrary 2D frames/trusses and `Parallel_Beam_Approach` for orthogonal beam-rod systems) with 7 two-node element formulations each:
 * **Euler-Bernoulli Beams / Frames:** Classical 2-node formulations (`2N4DOF_EB`, `2N6DOF_EB`).
 * **Higher-Order Curvature Elements:** Beams and frames with nodal curvature ($\kappa = d^2w/dx^2$) as an additional degree of freedom (`2N6DOF_EB_Q`, `2N8DOF_EB_Q`).
 * **Timoshenko-Reissner Beams / Frames:**
